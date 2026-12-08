@@ -37,6 +37,7 @@ nav {
     font-weight: 700;
     letter-spacing: -0.5px;
     white-space: nowrap;
+    text-decoration: none;
 }
 
 .logo .logo-ucv {
@@ -118,6 +119,13 @@ section#students-section h1 {
     gap: 28px;
 }
 
+.student-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    height: 100%;
+}
+
 .student-card {
     background-color: var(--white);
     border-radius: 6px;
@@ -126,6 +134,7 @@ section#students-section h1 {
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    height: 100%;
 }
 
 .card-photo {
