@@ -135,6 +135,15 @@ section#students-section h1 {
     display: flex;
     flex-direction: column;
     height: 100%;
+    position: relative;
+    transition: transform 0.3s ease, border-bottom-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.student-card:hover {
+    transform: scale(1.06) rotate(-4deg);
+    border-bottom-color: var(--accent-color);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    z-index: 1;
 }
 
 .card-photo {
