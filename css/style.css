@@ -6,6 +6,10 @@
     padding: 0;
 }
 
+html {
+    font-size: 16px;
+}
+
 body {
     font-family: var(--primary-font);
     background-color: var(--grey-50);
@@ -97,6 +101,22 @@ nav {
     display: block;
 }
 
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-btn img {
+    width: 26px;
+    height: 20px;
+    display: block;
+}
+
 /* Listado de estudiantes (index.html) */
 section#students-section {
     flex: 1;
@@ -150,6 +170,11 @@ section#students-section h1 {
     padding: 10px 10px 0;
 }
 
+.card-photo picture {
+    display: block;
+    width: 100%;
+}
+
 .card-photo img {
     width: 100%;
     aspect-ratio: 1 / 1.05;
@@ -171,7 +196,7 @@ section#students-section h1 {
 #profile-section {
     width: calc(100% - 48px);
     max-width: 960px;
-    margin: auto;
+    margin: 32px auto;
     background-color: var(--white);
     display: flex;
     align-items: stretch;
@@ -187,6 +212,12 @@ section#students-section h1 {
     padding-right: 6px;
     padding-bottom: 4px;
     overflow: hidden;
+    display: flex;
+}
+
+.photo-wrapper picture {
+    width: 100%;
+    height: 100%;
     display: flex;
 }
 
@@ -222,23 +253,17 @@ section#students-section h1 {
 }
 
 .profile-details {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 6px;
     font-size: 0.95rem;
 }
 
 .detail-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 230px 1fr;
     gap: 16px;
-}
-
-.detail-label {
-    flex: 0 0 230px;
-}
-
-.detail-value {
-    flex: 1;
+    align-items: baseline;
 }
 
 .detail-row.bold-row {
@@ -253,6 +278,7 @@ section#students-section h1 {
 #email-link {
     color: var(--main-color);
     text-decoration: none;
+    word-break: break-word;
 }
 
 #email-link:hover {
@@ -265,9 +291,178 @@ section#students-section h1 {
 
 /* Footer compartido */
 footer {
+    margin-top: auto;
     border-top: 1px solid var(--grey-100);
     padding: 18px 24px;
     text-align: center;
     font-size: 0.85rem;
     color: var(--grey-400);
+}
+
+/* =========================================================
+   Media Queries - Diseño Adaptable
+   ========================================================= */
+
+/* Pantallas grandes, ordenadores de escritorio (1025px - 1200px) */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    html {
+        font-size: 16px;
+    }
+
+    section#students-section,
+    #profile-section {
+        max-width: 920px;
+    }
+}
+
+/* Pantallas pequeñas, ordenadores portátiles (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    html {
+        font-size: 15.5px;
+    }
+
+    header {
+        padding: 12px 28px;
+    }
+
+    .photo-wrapper {
+        flex: 0 0 260px;
+    }
+
+    .detail-row {
+        grid-template-columns: 200px 1fr;
+    }
+}
+
+/* iPads, tablets (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    header {
+        padding: 12px 24px;
+    }
+
+    .search-form,
+    .user-icon-wrapper {
+        display: none;
+    }
+
+    .menu-btn {
+        display: flex;
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    #profile-section {
+        flex-direction: column;
+        border-right: none;
+        border-bottom: 4px solid var(--main-color);
+        max-width: 560px;
+    }
+
+    .photo-wrapper {
+        flex: none;
+        width: 100%;
+        height: 380px;
+        border-bottom-right-radius: 42px;
+        padding-right: 0;
+        padding-bottom: 6px;
+    }
+
+    .profile-info {
+        padding: 20px 24px;
+    }
+
+    .detail-row {
+        grid-template-columns: 185px 1fr;
+        gap: 12px;
+    }
+}
+
+/* Dispositivos móviles (320px - 480px) */
+@media (min-width: 320px) and (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    header {
+        padding: 10px 18px;
+    }
+
+    .logo {
+        font-size: 1.75rem;
+    }
+
+    .search-form,
+    .user-icon-wrapper {
+        display: none;
+    }
+
+    .menu-btn {
+        display: flex;
+    }
+
+    section#students-section {
+        padding: 20px 16px 32px;
+    }
+
+    section#students-section h1 {
+        font-size: 1.5rem;
+        margin-bottom: 16px;
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .card-photo {
+        padding: 8px 8px 0;
+    }
+
+    .card-name {
+        padding: 10px 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    #profile-section {
+        width: calc(100% - 24px);
+        margin: 16px auto;
+        flex-direction: column;
+        border-right: none;
+        border-bottom: 4px solid var(--main-color);
+    }
+
+    .photo-wrapper {
+        flex: none;
+        width: 100%;
+        height: 320px;
+        border-bottom-right-radius: 36px;
+        padding-right: 0;
+        padding-bottom: 6px;
+    }
+
+    .photo-wrapper img {
+        border-bottom-right-radius: 32px;
+    }
+
+    .profile-info {
+        padding: 18px 16px;
+        gap: 12px;
+    }
+
+    .detail-row {
+        grid-template-columns: 140px 1fr;
+        gap: 10px;
+    }
+
+    footer {
+        padding: 14px 16px;
+        font-size: 0.78rem;
+    }
 }
