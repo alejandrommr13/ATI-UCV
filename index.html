@@ -7,15 +7,17 @@
     <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <script type="text/javascript" src="conf/configES.json" defer></script>
+    <script type="text/javascript" src="js/index.js" defer></script>
 </head>
 <body>
     <header>
         <nav>
-            <div class="logo">ATI<span class="logo-ucv">[UCV]</span>Log</div>
+            <a id="site-logo" class="logo" href="index.html"></a>
 
             <form class="search-form" action="#" method="get">
-                <input type="text" name="nombre" placeholder="Nombre...">
-                <button type="submit">Buscar</button>
+                <input id="search-input" type="text" name="nombre" placeholder="">
+                <button id="search-button" type="submit"></button>
             </form>
 
             <div class="user-icon-wrapper">
@@ -29,60 +31,11 @@
     </header>
 
     <section id="students-section">
-        <h1>Semestre 2026-1</h1>
+        <h1 id="semester-title"></h1>
 
-        <div class="students-grid">
-            <a class="student-card-link" href="31398232/profile.html">
-                <article class="student-card">
-                    <div class="card-photo">
-                        <picture>
-                            <source media="(min-width: 769px)" srcset="31398232/31398232Big.jpg">
-                            <img src="31398232/31398232Small.jpg" alt="Alejandro Marín">
-                        </picture>
-                    </div>
-                    <p class="card-name">Alejandro Marín</p>
-                </article>
-            </a>
-
-            <article class="student-card">
-                <div class="card-photo">
-                    <img src="Dummies/Dummy1.png" alt="Maria Rodriguez">
-                </div>
-                <p class="card-name">Maria Rodriguez</p>
-            </article>
-
-            <article class="student-card">
-                <div class="card-photo">
-                    <img src="Dummies/Dummy2.png" alt="Jose Diaz">
-                </div>
-                <p class="card-name">Jose Diaz</p>
-            </article>
-
-            <article class="student-card">
-                <div class="card-photo">
-                    <img src="Dummies/Dummy3.png" alt="Carlos Zavarce">
-                </div>
-                <p class="card-name">Carlos Zavarce</p>
-            </article>
-
-            <article class="student-card">
-                <div class="card-photo">
-                    <img src="Dummies/Dummy4.png" alt="Oriana Rocaful">
-                </div>
-                <p class="card-name">Oriana Rocaful</p>
-            </article>
-
-            <article class="student-card">
-                <div class="card-photo">
-                    <img src="Dummies/Dummy5.png" alt="Carlos Cao">
-                </div>
-                <p class="card-name">Carlos Cao</p>
-            </article>
-        </div>
+        <div id="students-grid" class="students-grid"></div>
     </section>
 
-    <footer>
-        Copyright &copy; 2026 Escuela de computación - ATI. Todos los derechos reservados
-    </footer>
+    <footer id="footer-text"></footer>
 </body>
 </html>
