@@ -1,7 +1,18 @@
-function loadConfig() {
+const SUPPORTED_LANGS = ["ES", "EN", "PT"];
+
+function getLangFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("lang") || params.get("idioma") || "ES").toUpperCase();
+    return SUPPORTED_LANGS.includes(raw) ? raw : "ES";
+}
+
+function loadConfig(lang) {
+    document.documentElement.lang = lang.toLowerCase();
+
     const logo = document.getElementById("site-logo");
     if (logo && Array.isArray(config.site)) {
         logo.innerHTML = `${config.site[0]}<span class="logo-ucv">${config.site[1]}</span>${config.site[2]}`;
+        logo.href = lang === "ES" ? "index.html" : `index.html?lang=${encodeURIComponent(lang)}`;
     }
 
     const searchInput = document.getElementById("search-input");
@@ -25,7 +36,7 @@ function loadConfig() {
     }
 }
 
-function renderProfiles(list) {
+function renderProfiles(list, lang) {
     const grid = document.getElementById("students-grid");
     if (!grid) return;
 
@@ -59,7 +70,8 @@ function renderProfiles(list) {
         card.appendChild(nameP);
 
         card.addEventListener("click", () => {
-            window.location.href = `profile.html?ci=${encodeURIComponent(student.ci)}`;
+            const langParam = lang === "ES" ? "" : `&lang=${encodeURIComponent(lang)}`;
+            window.location.href = `profile.html?ci=${encodeURIComponent(student.ci)}${langParam}`;
         });
 
         grid.appendChild(card);
@@ -67,10 +79,17 @@ function renderProfiles(list) {
 }
 
 function initIndex() {
-    loadConfig();
-    if (typeof profiles !== "undefined" && Array.isArray(profiles)) {
-        renderProfiles(profiles);
-    }
+    const lang = getLangFromUrl();
+    const configScript = document.createElement("script");
+    configScript.type = "text/javascript";
+    configScript.src = `conf/config${lang}.json`;
+    configScript.onload = () => {
+        loadConfig(lang);
+        if (typeof profiles !== "undefined" && Array.isArray(profiles)) {
+            renderProfiles(profiles, lang);
+        }
+    };
+    document.head.appendChild(configScript);
 }
 
 document.addEventListener("DOMContentLoaded", initIndex);

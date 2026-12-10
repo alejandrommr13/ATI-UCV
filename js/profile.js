@@ -1,7 +1,18 @@
-function loadConfig() {
+const SUPPORTED_LANGS = ["ES", "EN", "PT"];
+
+function getLangFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get("lang") || params.get("idioma") || "ES").toUpperCase();
+    return SUPPORTED_LANGS.includes(raw) ? raw : "ES";
+}
+
+function loadConfig(lang) {
+    document.documentElement.lang = lang.toLowerCase();
+
     const logo = document.getElementById("site-logo");
     if (logo && Array.isArray(config.site)) {
         logo.innerHTML = `${config.site[0]}<span class="logo-ucv">${config.site[1]}</span>${config.site[2]}`;
+        logo.href = lang === "ES" ? "index.html" : `index.html?lang=${encodeURIComponent(lang)}`;
     }
 
     const searchInput = document.getElementById("search-input");
@@ -84,20 +95,27 @@ function renderProfile(p) {
 }
 
 function initProfile() {
-    loadConfig();
-
+    const lang = getLangFromUrl();
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "31398232";
 
-    const script = document.createElement("script");
-    script.type = "text/javascript";
-    script.src = `${ci}/profile.json`;
-    script.onload = () => {
-        if (typeof profile !== "undefined") {
-            renderProfile(profile);
-        }
+    const configScript = document.createElement("script");
+    configScript.type = "text/javascript";
+    configScript.src = `conf/config${lang}.json`;
+    configScript.onload = () => {
+        loadConfig(lang);
+
+        const profileScript = document.createElement("script");
+        profileScript.type = "text/javascript";
+        profileScript.src = `${ci}/profile.json`;
+        profileScript.onload = () => {
+            if (typeof profile !== "undefined") {
+                renderProfile(profile);
+            }
+        };
+        document.head.appendChild(profileScript);
     };
-    document.head.appendChild(script);
+    document.head.appendChild(configScript);
 }
 
 document.addEventListener("DOMContentLoaded", initProfile);
