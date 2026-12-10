@@ -25,6 +25,17 @@ function loadConfig(lang) {
         searchButton.textContent = config.search;
     }
 
+    const profileLabel = document.getElementById("user-profile-label");
+    if (profileLabel) {
+        profileLabel.textContent = config.profile;
+    }
+
+    const profileLink = document.getElementById("user-profile-link");
+    if (profileLink) {
+        const langParam = lang === "ES" ? "" : `&lang=${encodeURIComponent(lang)}`;
+        profileLink.href = `profile.html?ci=31398232${langParam}`;
+    }
+
     const footer = document.getElementById("footer-text");
     if (footer) {
         footer.textContent = config.copyRight;
@@ -114,8 +125,20 @@ function renderProfile(p) {
     }
 }
 
+function setupMenuToggle() {
+    const menuBtn = document.getElementById("menu-btn");
+    const nav = document.querySelector("header nav");
+    if (!menuBtn || !nav) return;
+
+    menuBtn.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("menu-open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+}
+
 function initProfile() {
     const lang = getLangFromUrl();
+    setupMenuToggle();
     const params = new URLSearchParams(window.location.search);
     const ci = params.get("ci") || "31398232";
 

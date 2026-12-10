@@ -32,6 +32,17 @@ function loadConfig(lang) {
         searchButton.textContent = config.search;
     }
 
+    const profileLabel = document.getElementById("user-profile-label");
+    if (profileLabel) {
+        profileLabel.textContent = config.profile;
+    }
+
+    const profileLink = document.getElementById("user-profile-link");
+    if (profileLink) {
+        const langParam = lang === "ES" ? "" : `&lang=${encodeURIComponent(lang)}`;
+        profileLink.href = `profile.html?ci=31398232${langParam}`;
+    }
+
     const semesterTitle = document.getElementById("semester-title");
     if (semesterTitle) {
         semesterTitle.textContent = config.semester;
@@ -158,8 +169,20 @@ function setupSearch(lang) {
     filterProfiles(initialQuery, lang);
 }
 
+function setupMenuToggle() {
+    const menuBtn = document.getElementById("menu-btn");
+    const nav = document.querySelector("header nav");
+    if (!menuBtn || !nav) return;
+
+    menuBtn.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("menu-open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+}
+
 function initIndex() {
     const lang = getLangFromUrl();
+    setupMenuToggle();
     const configScript = document.createElement("script");
     configScript.type = "text/javascript";
     configScript.src = `conf/config${lang}.json`;

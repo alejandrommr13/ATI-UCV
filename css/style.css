@@ -84,6 +84,21 @@ nav {
     cursor: pointer;
 }
 
+.user-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.user-profile-label {
+    display: none;
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
 .user-icon-wrapper {
     width: 42px;
     height: 42px;
@@ -342,6 +357,48 @@ footer {
     }
 }
 
+/* Pantallas pequeñas / tablets y móviles (<= 768px): menú desplegable */
+@media (max-width: 768px) {
+    .search-form,
+    .user-profile-link {
+        display: none;
+    }
+
+    .menu-btn {
+        display: flex;
+    }
+
+    nav.menu-open {
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+
+    nav.menu-open .logo {
+        order: 1;
+    }
+
+    nav.menu-open .menu-btn {
+        order: 2;
+    }
+
+    nav.menu-open .search-form {
+        display: flex;
+        order: 3;
+        flex: 1 0 100%;
+    }
+
+    nav.menu-open .user-profile-link {
+        display: flex;
+        order: 4;
+        flex: 1 0 100%;
+        justify-content: flex-end;
+    }
+
+    nav.menu-open .user-profile-label {
+        display: inline;
+    }
+}
+
 /* iPads, tablets (481px - 768px) */
 @media (min-width: 481px) and (max-width: 768px) {
     html {
@@ -350,15 +407,6 @@ footer {
 
     header {
         padding: 12px 24px;
-    }
-
-    .search-form,
-    .user-icon-wrapper {
-        display: none;
-    }
-
-    .menu-btn {
-        display: flex;
     }
 
     .students-grid {
@@ -404,15 +452,6 @@ footer {
 
     .logo {
         font-size: 1.75rem;
-    }
-
-    .search-form,
-    .user-icon-wrapper {
-        display: none;
-    }
-
-    .menu-btn {
-        display: flex;
     }
 
     section#students-section {
