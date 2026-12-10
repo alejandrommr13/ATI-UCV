@@ -7,15 +7,17 @@
     <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <script type="text/javascript" src="conf/configES.json" defer></script>
+    <script type="text/javascript" src="js/profile.js" defer></script>
 </head>
 <body>
     <header>
         <nav>
-            <a class="logo" href="index.html"></a>
+            <a id="site-logo" class="logo" href="index.html"></a>
 
             <form class="search-form" action="index.html" method="get">
-                <input type="text" name="nombre" placeholder="">
-                <button type="submit"></button>
+                <input id="search-input" type="text" name="nombre" placeholder="">
+                <button id="search-button" type="submit"></button>
             </form>
 
             <div class="user-icon-wrapper">
