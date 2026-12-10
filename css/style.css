@@ -156,6 +156,7 @@ section#students-section h1 {
     flex-direction: column;
     height: 100%;
     position: relative;
+    cursor: pointer;
     transition: transform 0.3s ease, border-bottom-color 0.3s ease, box-shadow 0.3s ease;
 }
 
