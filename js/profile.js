@@ -31,6 +31,26 @@ function loadConfig(lang) {
     }
 }
 
+function setupProfileSearch(lang) {
+    const searchForm = document.querySelector(".search-form");
+    const searchInput = document.getElementById("search-input");
+    if (!searchForm || !searchInput) return;
+
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = searchInput.value.trim();
+        const params = new URLSearchParams();
+        if (query) {
+            params.set("nombre", query);
+        }
+        if (lang !== "ES") {
+            params.set("lang", lang);
+        }
+        const qs = params.toString();
+        window.location.href = qs ? `index.html?${qs}` : "index.html";
+    });
+}
+
 function formatListValue(value) {
     return Array.isArray(value) ? value.join(", ") : (value || "");
 }
@@ -104,6 +124,7 @@ function initProfile() {
     configScript.src = `conf/config${lang}.json`;
     configScript.onload = () => {
         loadConfig(lang);
+        setupProfileSearch(lang);
 
         const profileScript = document.createElement("script");
         profileScript.type = "text/javascript";

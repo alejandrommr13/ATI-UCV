@@ -193,6 +193,13 @@ section#students-section h1 {
     color: var(--grey-800);
 }
 
+.no-results-msg {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.95rem;
+    color: var(--grey-800);
+}
+
 /* Perfil de estudiante (profile.html) */
 #profile-section {
     width: calc(100% - 48px);
