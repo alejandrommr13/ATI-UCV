@@ -1,0 +1,14 @@
+const profile = {
+	"name": "Alejandro Marín",
+	"description": "Soy estudiante de Computación en la Facultad de Ciencias de la Universidad Central de Venezuela (UCV), actualmente cursando el séptimo semestre de la carrera. Me apasionan las materias relacionadas con bases de datos, área en la que deseo desempeñarme profesionalmente, y a futuro me gustaría profundizar en ingeniería de datos.",
+	"color": "Morado",
+	"book": ["Harry Potter y la piedra filosofal"],
+	"music": ["Pop Rock", "Bachata"],
+	"video_game": ["Warzone"],
+	"language": ["Python", "C++", "Haskell", "Prolog", "Pascal", "JavaScript", "C"],
+	"email": "alejandromanuelmarinrodriguez@gmail.com",
+	"ci": "31398232",
+	"gender": "masculino",
+	"birth_date": "13/03/2006",
+	"image_ext": ".jpg"
+}
